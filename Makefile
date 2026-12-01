@@ -1,6 +1,7 @@
 GO ?= go
 VERSION ?= dev
 BIN_DIR ?= bin
+LINKMODE ?= internal
 
 .PHONY: all build test race vet fmt fmt-check verify check clean
 
@@ -8,7 +9,7 @@ all: check build
 
 build:
 	mkdir -p $(BIN_DIR)
-	$(GO) build -trimpath -buildvcs=false -ldflags "-s -w -X main.version=$(VERSION)" -o $(BIN_DIR)/pcap-sampler ./cmd/pcap-sampler
+	$(GO) build -trimpath -buildvcs=false -ldflags "-s -w -linkmode=$(LINKMODE) -X main.version=$(VERSION)" -o $(BIN_DIR)/pcap-sampler ./cmd/pcap-sampler
 
 test:
 	$(GO) test -count=1 ./...

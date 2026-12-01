@@ -6,7 +6,7 @@ Milestones 1–5 are implemented at their initial scope. Milestone 6 validation 
 
 ## Build
 
-Requires Go 1.22 or later.
+Requires Go 1.22 or later. Stable Go is recommended on current macOS releases.
 
 Install the latest tagged version:
 
@@ -22,6 +22,8 @@ make build VERSION=dev
 ```
 
 The build is written to `bin/pcap-sampler`. Run `make race` to include Go's race detector. `--version` reports the injected release version, Go module version for versioned `go install`, or `dev` for an untagged local build.
+
+On newer macOS versions, Go 1.22's internal linker can emit test/application binaries without the `LC_UUID` load command required by the system loader. With Go 1.22 on macOS, run `GOFLAGS='-ldflags=-linkmode=external' make check` and `make LINKMODE=external build VERSION=dev`; the external linker requires the Xcode command-line tools. The CI workflow applies this workaround only to its Go 1.22 macOS matrix leg.
 
 ## Usage
 
