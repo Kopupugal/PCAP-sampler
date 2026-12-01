@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -44,7 +45,7 @@ func TestCLICopiesClassicPCAP(t *testing.T) {
 		t.Fatal(err)
 	}
 	dir := t.TempDir()
-	bin := filepath.Join(dir, "pcap-sampler")
+	bin := testExecutableName(dir, "pcap-sampler")
 	inPath := filepath.Join(dir, "in.pcap")
 	outPath := filepath.Join(dir, "out.pcap")
 	report := filepath.Join(dir, "unused.csv")
@@ -121,4 +122,11 @@ func TestCLICopiesClassicPCAP(t *testing.T) {
 	if count != 2 {
 		t.Fatalf("converted packet count = %d, want 2", count)
 	}
+}
+
+func testExecutableName(dir, name string) string {
+	if runtime.GOOS == "windows" {
+		name += ".exe"
+	}
+	return filepath.Join(dir, name)
 }

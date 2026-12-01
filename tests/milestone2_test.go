@@ -49,7 +49,7 @@ func TestPCAPNGInputSamplingAndReport(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	bin := filepath.Join(dir, "pcap-sampler")
+	bin := testExecutableName(dir, "pcap-sampler")
 	build := exec.Command("go", "build", "-o", bin, "./cmd/pcap-sampler")
 	build.Dir = root
 	if output, err := build.CombinedOutput(); err != nil {
