@@ -46,6 +46,14 @@ func runMain(m *testing.M) int {
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "mkdtemp:", err)
 		return 1
+	dir := t.TempDir()
+	bin := testExecutableName(dir, "pcap-sampler")
+	inPath := filepath.Join(dir, "in.pcap")
+	outPath := filepath.Join(dir, "out.pcap")
+	report := filepath.Join(dir, "unused.csv")
+
+	if err := writeClassicPCAP(inPath); err != nil {
+		t.Fatal(err)
 	}
 	defer os.RemoveAll(dir)
 
@@ -268,4 +276,11 @@ func TestGarbageInputFails(t *testing.T) {
 	if err == nil {
 		t.Fatalf("expected non-zero exit for invalid input, got success\n%s", output)
 	}
+}
+
+func testExecutableName(dir, name string) string {
+	if runtime.GOOS == "windows" {
+		name += ".exe"
+	}
+	return filepath.Join(dir, name)
 }

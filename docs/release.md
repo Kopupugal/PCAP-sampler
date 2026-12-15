@@ -5,6 +5,8 @@
 - Go 1.22 or later for source builds.
 - `make` is optional; the same commands can be run directly with `go`.
 
+On current macOS, prefer stable Go. Go 1.22 may need external linking to emit Mach-O binaries with an `LC_UUID` accepted by the system loader; see the README's macOS note.
+
 ## Reproducible local checks
 
 From the repository root:
