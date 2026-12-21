@@ -46,15 +46,6 @@ func findRow(rows [][]string, col int, want string) []string {
 		if len(row) > col && row[col] == want {
 			return row
 		}
-	bin := testExecutableName(dir, "pcap-sampler")
-	build := exec.Command("go", "build", "-o", bin, "./cmd/pcap-sampler")
-	build.Dir = root
-	if output, err := build.CombinedOutput(); err != nil {
-		t.Fatalf("build: %v\n%s", err, output)
-	}
-	cmd := exec.Command(bin, "--input", input, "--output", output, "--report", report, "--limit", "1")
-	if output, err := cmd.CombinedOutput(); err != nil {
-		t.Fatalf("run: %v\n%s", err, output)
 	}
 	return nil
 }

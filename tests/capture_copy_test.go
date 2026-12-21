@@ -46,21 +46,10 @@ func runMain(m *testing.M) int {
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "mkdtemp:", err)
 		return 1
-	dir := t.TempDir()
-	bin := testExecutableName(dir, "pcap-sampler")
-	inPath := filepath.Join(dir, "in.pcap")
-	outPath := filepath.Join(dir, "out.pcap")
-	report := filepath.Join(dir, "unused.csv")
-
-	if err := writeClassicPCAP(inPath); err != nil {
-		t.Fatal(err)
 	}
 	defer os.RemoveAll(dir)
 
-	binPath = filepath.Join(dir, "pcap-sampler")
-	if runtime.GOOS == "windows" {
-		binPath += ".exe"
-	}
+	binPath = testExecutableName(dir, "pcap-sampler")
 	build := exec.Command("go", "build", "-o", binPath, "./cmd/pcap-sampler")
 	build.Dir = root
 	if out, err := build.CombinedOutput(); err != nil {

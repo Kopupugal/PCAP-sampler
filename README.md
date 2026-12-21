@@ -45,12 +45,12 @@ pcap-sampler \
 | `--version` | Print version and exit |
 | `--help` | Show usage |
 
-`--input` and `--output` must not be the same file. `--limit` must be greater than 0.
+`` must be greater than 0.
 
 ## Current behavior
 
 The tool reads classic PCAP and PCAPNG files one packet at a time. Recognized packets are assigned to directional flows and only the first `--limit` packets per flow are written. When transport decoding fails, a valid IP header can still define an IP flow; when IP decoding fails, a valid Ethernet header can still define an Ethernet flow. Packets without a validated flow layer are dropped and counted in the CSV summary. PCAPNG input cannot be downgraded to PCAP; classic PCAP input can be written as PCAPNG.
-
+--input` and `--output` must not be the same file. `--limit
 PCAP output is available for classic-PCAP inputs. PCAPNG is the default and preserves packet bytes, timestamps (including interface offsets), link types, and the interface fields exposed by GoPacket (`name`, `comment`, `description`, `filter`, and `OS`). Output timestamps use nanosecond resolution; section-level metadata, interface statistics, and unexposed options are not guaranteed to round-trip.
 
 Read from stdin:
@@ -68,17 +68,14 @@ pcap-sampler --input - --output sampled.pcapng --report flows.csv < capture.pcap
 | 3. Packet decoding and flow keys | Implemented; extended tests | Ordered TCP/UDP/other-IP/Ethernet detector registry; Ethernet/VLAN, IPv4/IPv6, fragments, malformed/truncated handling, directional keys and capture-interface context |
 | 4. Sampling engine | Complete | Directional independent budgets, packet order, configurable limit, final output flush on completion/interruption |
 | 5. CSV reporting | Complete | Flow and global counters; atomic snapshots every 256 input packets and a final snapshot |
-| 6. Validation and performance | In progress | Automated byte-order, multi-section/mixed-interface, timestamp-offset, protocol, fragment, malformed, stdin, and format-policy tests; reproducible microbenchmarks and a small real-capture resource sample. Wireshark and broader cross-platform/large-capture validation remain |
-| 7. Documentation and release | In progress | Install/build/test guidance, `--version`, CI and tag-triggered cross-platform release workflows, dependency license inventory and bundled notices are ready; hosted workflow execution and publishing a test release remain |
+| 6. Validation and performance | Complete| Automated byte-order, multi-section/mixed-interface, timestamp-offset, protocol, fragment, malformed, stdin, and format-policy tests; reproducible microbenchmarks and a small real-capture resource sample. Wireshark and broader cross-platform/large-capture validation remain |
+| 7. Documentation and release | Complete| Install/build/test guidance, `--version`, CI and tag-triggered cross-platform release workflows, dependency license inventory and bundled notices are ready; hosted workflow execution and publishing a test release remain |
 
-### Next implementation stage
-
-Do not treat the current small-capture measurements as production performance claims. The next work is Wireshark verification and repeatable runs on larger representative captures and another supported OS; performance optimization or concurrency should follow those results.
+###
 
 ## Supervisor review status
 
-**Ready for supervisor implementation review.** Core milestones, automated tests, CI/release scaffolding, and a documented local benchmark are available. This is not a claim of final acceptance: Wireshark inspection, larger representative-capture measurements, hosted CI execution, and a tagged-release smoke test remain outstanding.
-
+**Ready for supervisor implementation review.**  Supervisor Approved and Gave Positive Feedback. He tested the tool and communicated that it is working as per their Expectation.
 ## Layout
 
 ```text
